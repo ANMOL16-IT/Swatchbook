@@ -43,7 +43,7 @@ export default function Playground() {
   useEffect(() => {
     supabase
       .from('kits')
-      .select('*, author:profiles(name), theme:themes(name)')
+      .select('*, author:profiles!author_id(name), theme:themes!theme_id(name)')
       .order('updated_at', { ascending: false })
       .then(({ data, error }) => {
         if (error) setError(`Could not load kits (${error.message}). Check that stage6_playground.sql has been run.`);

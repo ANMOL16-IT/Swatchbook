@@ -64,7 +64,7 @@ export default function Themes() {
   useEffect(() => {
     supabase
       .from('themes')
-      .select('*, author:profiles(name)')
+      .select('*, author:profiles!author_id(name)')
       .order('is_preset', { ascending: false })
       .order('name')
       .then(({ data, error }) => {

@@ -22,7 +22,7 @@ export default function TemplateDetail() {
   useEffect(() => {
     setLoading(true);
     Promise.all([
-      supabase.from('templates').select('*, author:profiles(name)').eq('id', id).maybeSingle(),
+      supabase.from('templates').select('*, author:profiles!author_id(name)').eq('id', id).maybeSingle(),
       fetchCategories().catch(() => []),
     ]).then(([{ data }, rows]) => {
       setT(data);
